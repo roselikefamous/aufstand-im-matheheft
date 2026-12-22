@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee" version="4.0">
+  <display-name>Aufstand im Matheheft</display-name>
+  <welcome-file-list><welcome-file>index.html</welcome-file></welcome-file-list>
+  <mime-mapping><extension>html</extension><mime-type>text/html;charset=UTF-8</mime-type></mime-mapping>
+</web-app>
