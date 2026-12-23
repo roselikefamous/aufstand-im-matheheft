@@ -1,0 +1,8 @@
+// Misst den Spielfluss: Dauer, Leerlauf (kein Gegner nah), Leben, Todesseite
+const fs=require('fs');const [,,dif=1,N0=10,call]=process.argv;const {R,KIB}=eval(fs.readFileSync('src/logic.js','utf8')+fs.readFileSync('src/bot.js','utf8')+';({R,KIB})');const H=Math.hypot,N=+N0;
+for(const [name,s,gap] of [['anfang',.15,5.5],['mittel',.45,3.5],['gut',.85,2.3]]){const P={},died=[];let wins=0,T=0;
+for(let n=0;n<N;n++){const M=R.create(800,1200,+dif,{});let off=null;while(M.state!=='lost'&&M.state!=='won'){if(M.state==='pick'){let o=null;if(M.wave){R.take(M,R.offer(M)[0]);const p=R.paths(M);o=p[0]}R.wave(M,o);for(let i=0;i<(s>.2?7:3);i++){KIB.bot(M,s);for(let j=0;j<60;j++)R.step(M)}R.go(M);M._0=M.t;M._h=M.hp;M._i=0;M._f=0;M._n=M.t+1;M._x=0}
+ R.step(M);if(M.t>M._n){M._n=M.t+gap*(.7+Math.random()*.6);KIB.bot(M,s)}if(call&&R.rufen&&M.foes.length<1+s*4&&Math.random()<.004*s)R.rufen(M);M.fx.length=0;const near=M.foes.some(e=>H(e.x-400,e.y-600)<330);if(!near)M._i+=1/60;if(!M.foes.length)M._f+=1/60;if(M.ink>=R.inkMax(M)-1)M._x+=1/60;if(M.t>3000)break;
+ if(M.state!=='play'){const p=P[M.wave]=P[M.wave]||{d:[],i:[],f:[],h:[],x:[]};p.d.push(M.t-M._0);p.i.push(M._i);p.f.push(M._f);p.h.push(M._h-M.hp);p.x.push(M._x)}}
+ T+=M.t;if(M.state==='won')wins++;else died.push(M.wave)}
+const a=l=>(l.reduce((x,y)=>x+y,0)/l.length).toFixed(1);console.log(`== ${name} Klasse ${dif}: Siege ${wins}/${N}, gestorben auf ${died.sort((a,b)=>a-b)}, Dauer ${(T/N/60).toFixed(1)} min`);for(const w in P)console.log(`S${w} n=${P[w].d.length} Dauer ${a(P[w].d)} fern/leer ${a(P[w].i)} ganz leer ${a(P[w].f)} Tinte voll ${a(P[w].x)} Leben- ${a(P[w].h)}`)}
